@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paradoxes in Science — Where Intuition Breaks Reality</title>
+
+  <!-- Editorial Typography: Instrument Serif, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body>
+  <!-- Top 2px Cobalt Progress Bar -->
+  <div id="top-progress-bar" aria-hidden="true">
+    <div id="top-progress-fill"></div>
+  </div>
+
+  <!-- Optional Top-Right Countdown Timer (Toggle with T) -->
+  <div
+    id="presenter-timer"
+    class="presenter-timer is-hidden"
+    data-interactive="true"
+    title="Click to pause/resume · Double-click to reset 10:00"
+    aria-live="polite"
+  >
+    <span class="timer-dot" aria-hidden="true"></span>
+    <span id="timer-display">10:00</span>
+  </div>
+
+  <!-- Main Presentation Stage -->
+  <main id="presentation-stage" aria-live="polite">
+    <div id="slide-container" class="slide-container"></div>
+  </main>
+
+  <!-- Discreet Bottom-Left Shortcut Hint / Quick Toggles -->
+  <div class="hud-hints" data-interactive="true">
+    <button type="button" id="btn-prev" class="hud-btn" title="Previous step (Left Arrow)">←</button>
+    <button type="button" id="btn-next" class="hud-btn" title="Next step (Right Arrow / Space)">→</button>
+    <span class="hud-sep" aria-hidden="true">·</span>
+    <button type="button" id="btn-notes" class="hud-btn" title="Toggle Presenter Notes (N)">N Notes</button>
+    <button type="button" id="btn-timer" class="hud-btn" title="Toggle 10:00 Timer (T)">T Timer</button>
+    <button type="button" id="btn-fullscreen" class="hud-btn" title="Toggle Fullscreen (F)">F Fullscreen</button>
+  </div>
+
+  <!-- Discreet Bottom-Right Slide & Step Counter -->
+  <div id="slide-counter" class="slide-counter" aria-label="Slide progress">
+    01 / 12 · STEP 1/2
+  </div>
+
+  <!-- Sleek Bottom Presenter Notes Drawer (Toggle with N) -->
+  <aside
+    id="notes-drawer"
+    class="notes-drawer"
+    data-interactive="true"
+    aria-hidden="true"
+  >
+    <div class="notes-inner">
+      <div class="notes-meta">
+        <span id="notes-slide-label" class="notes-badge">SLIDE 01</span>
+        <span id="notes-timing" class="notes-timing">0:00 – 0:30</span>
+        <button type="button" id="notes-close" class="notes-close" title="Close Notes (N)">ESC / N</button>
+      </div>
+      <p id="notes-script" class="notes-script"></p>
+    </div>
+  </aside>
+
+  <!-- Hidden shared file input for click-to-upload Pinterest photos -->
+  <input
+    type="file"
+    id="photo-file-input"
+    class="visually-hidden-input"
+    accept="image/*"
+  />
+
+  <script src="js/slides-data.js?v=3"></script>
+  <script src="js/animations.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
+</body>
+</html>

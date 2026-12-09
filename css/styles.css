@@ -1,0 +1,798 @@
+/* ==========================================================================
+   Paradoxes in Science — Editorial White Minimalism Design System
+   ========================================================================== */
+
+:root {
+  --bg-canvas: #F9F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-placeholder: #F0EFEA;
+  --border-hairline: #E6E4DF;
+  --text-primary: #151514;
+  --text-secondary: #6E6D68;
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-soft: rgba(29, 78, 216, 0.12);
+  --accent-terracotta: #C2410C;
+  --accent-terracotta-soft: rgba(194, 65, 12, 0.12);
+
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slide: 520ms;
+  --duration-beat: 460ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* ==========================================================================
+   Chrome: Top Progress Bar, Timer, Counters, Presenter Notes
+   ========================================================================== */
+
+#top-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(230, 228, 223, 0.6);
+  z-index: 100;
+  pointer-events: none;
+}
+
+#top-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-cobalt);
+  transition: width 420ms var(--ease-editorial);
+}
+
+.presenter-timer {
+  position: fixed;
+  top: clamp(18px, 2.8vh, 30px);
+  right: clamp(24px, 3.5vw, 48px);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: opacity 280ms var(--ease-editorial),
+              transform 280ms var(--ease-editorial),
+              color 240ms ease,
+              border-color 240ms ease;
+}
+
+.presenter-timer.is-hidden {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+.presenter-timer.is-paused {
+  opacity: 0.65;
+}
+
+.presenter-timer.is-warning {
+  color: var(--accent-terracotta);
+  border-color: rgba(194, 65, 12, 0.4);
+}
+
+.timer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cobalt);
+}
+
+.presenter-timer.is-paused .timer-dot {
+  background: var(--text-secondary);
+}
+
+.presenter-timer.is-warning .timer-dot {
+  background: var(--accent-terracotta);
+}
+
+.hud-hints {
+  position: fixed;
+  bottom: clamp(16px, 2.5vh, 28px);
+  left: clamp(24px, 3.5vw, 48px);
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.45;
+  transition: opacity 240ms ease;
+}
+
+.hud-hints:hover {
+  opacity: 0.95;
+}
+
+.hud-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 3px 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.hud-btn:hover,
+.hud-btn.is-active {
+  color: var(--text-primary);
+  border-color: var(--border-hairline);
+  background: var(--bg-surface);
+}
+
+.hud-sep {
+  opacity: 0.4;
+}
+
+.slide-counter {
+  position: fixed;
+  bottom: clamp(18px, 2.6vh, 30px);
+  right: clamp(24px, 3.5vw, 48px);
+  z-index: 80;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+/* Presenter Notes Drawer */
+.notes-drawer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 120;
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--border-hairline);
+  padding: 18px clamp(24px, 5vw, 72px) 22px;
+  transform: translateY(105%);
+  transition: transform 360ms var(--ease-editorial);
+}
+
+.notes-drawer.is-open {
+  transform: translateY(0);
+}
+
+.notes-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.notes-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.notes-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.notes-timing {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.notes-close {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.notes-close:hover {
+  color: var(--text-primary);
+}
+
+.notes-script {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  font-weight: 400;
+  user-select: text;
+}
+
+/* ==========================================================================
+   Main Presentation Stage & Slide Transitions
+   ========================================================================== */
+
+#presentation-stage {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(36px, 5.5vh, 72px) clamp(36px, 5.5vw, 88px);
+}
+
+.slide-container {
+  width: 100%;
+  max-width: 1420px;
+  height: 100%;
+  max-height: 820px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--duration-slide) var(--ease-editorial),
+              transform var(--duration-slide) var(--ease-editorial);
+}
+
+.slide.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Editorial Eyebrow & Headings */
+.slide-eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(11px, 0.8vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: clamp(10px, 1.5vh, 16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow-tag {
+  color: var(--accent-cobalt);
+}
+
+.eyebrow-tag.is-terracotta {
+  color: var(--accent-terracotta);
+}
+
+.slide-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(34px, 3.8vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+}
+
+.slide-title-hero {
+  font-size: clamp(54px, 6.2vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  margin-bottom: clamp(14px, 2vh, 24px);
+}
+
+.slide-subtitle {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: clamp(16px, 1.45vw, 22px);
+  line-height: 1.45;
+  color: var(--text-secondary);
+  max-width: 48ch;
+}
+
+/* Step Reveal Utility */
+.step-reveal {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--duration-beat) var(--ease-editorial),
+              transform var(--duration-beat) var(--ease-editorial);
+}
+
+.step-reveal.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Asymmetric 2-Column Editorial Layout (40% Photo / 60% Diagram & Focus)
+   ========================================================================== */
+
+.editorial-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 40fr 60fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+
+.editorial-grid.photo-right {
+  grid-template-columns: 60fr 40fr;
+}
+
+.editorial-grid.photo-right .photo-column {
+  order: 2;
+}
+
+.editorial-grid.photo-right .stage-column {
+  order: 1;
+}
+
+.photo-column {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage-column {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Photo Frame & Interactive Dropzone */
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: min(64vh, 580px);
+  border-radius: 12px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-placeholder);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+
+.photo-frame.is-dragover {
+  border-color: var(--accent-cobalt);
+  background: rgba(29, 78, 216, 0.05);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-placeholder {
+  width: 100%;
+  height: 100%;
+  padding: clamp(20px, 3vw, 36px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.placeholder-icon {
+  width: 34px;
+  height: 34px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  margin-bottom: 4px;
+}
+
+.placeholder-filename {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.placeholder-keyword-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.placeholder-keyword {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-secondary);
+  max-width: 32ch;
+  line-height: 1.4;
+}
+
+.placeholder-cta {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-cobalt);
+  border-bottom: 1px solid rgba(29, 78, 216, 0.3);
+  padding-bottom: 2px;
+}
+
+/* Hover Controls when a photo is loaded */
+.photo-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  opacity: 0.65;
+  transform: translateY(0);
+  transition: opacity 220ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+}
+
+.photo-frame:hover .photo-actions,
+.photo-frame:focus-within .photo-actions {
+  opacity: 1;
+}
+
+.photo-action-btn {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.photo-action-btn:hover {
+  border-color: var(--text-primary);
+  background: #FFFFFF;
+}
+
+.photo-status-pill {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 5;
+  background: rgba(21, 21, 20, 0.86);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.photo-status-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.visually-hidden-input {
+  position: fixed;
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Diagram Surface & Focus Caption
+   ========================================================================== */
+
+.diagram-surface {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: clamp(16px, 2.4vh, 28px) clamp(18px, 2.4vw, 32px);
+  margin-top: clamp(10px, 1.8vh, 20px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(220px, 34vh, 360px);
+}
+
+.diagram-surface svg,
+.diagram-surface canvas {
+  width: 100%;
+  max-height: clamp(200px, 32vh, 330px);
+  display: block;
+}
+
+.diagram-focus-caption {
+  margin-top: clamp(12px, 1.8vh, 20px);
+  min-height: 2.6em;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.focus-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.focus-tag.cobalt {
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+}
+
+.focus-tag.terracotta {
+  color: var(--accent-terracotta);
+  background: var(--accent-terracotta-soft);
+}
+
+.focus-tag.neutral {
+  color: var(--text-secondary);
+  background: var(--bg-placeholder);
+}
+
+/* ==========================================================================
+   Pure Typographic & Centered Showcase Slides (2, 3, 5, 12)
+   ========================================================================== */
+
+.centered-stage {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Slide 2: What is a Paradox? */
+.paradox-definition {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.5;
+  color: var(--text-primary);
+  max-width: 56ch;
+  margin-top: 4px;
+}
+
+.paradox-chain {
+  width: 100%;
+  max-width: 960px;
+  margin: clamp(16px, 3vh, 36px) auto clamp(12px, 2.2vh, 24px);
+}
+
+.paradox-footnote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(22px, 2.2vw, 30px);
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+
+/* Slide 3: Quine's 3 Classifications */
+.quine-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.2vw, 28px);
+  margin-top: clamp(24px, 4vh, 48px);
+  text-align: left;
+}
+
+.quine-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: clamp(22px, 3vh, 36px) clamp(20px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quine-icon {
+  width: 36px;
+  height: 36px;
+}
+
+.quine-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+
+.quine-name {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.quine-desc {
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* Slide 5: Unit Square Showcase */
+.zeno-square-wrap {
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.2vh, 24px);
+  margin-top: clamp(12px, 2vh, 22px);
+}
+
+.zeno-square-wrap svg {
+  width: min(44vh, 340px);
+  height: min(44vh, 340px);
+}
+
+.zeno-resolution-eq {
+  font-family: var(--font-mono);
+  font-size: clamp(15px, 1.35vw, 20px);
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slide 12: Closing Slide */
+.closing-quote {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(38px, 4.8vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  color: var(--text-primary);
+}
+
+.closing-signpost {
+  color: var(--accent-cobalt);
+  font-style: italic;
+}
+
+.closing-footer {
+  margin-top: clamp(28px, 5vh, 52px);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Utility Mono Formula */
+.mono-eq {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.highlight-cobalt {
+  color: var(--accent-cobalt);
+}
+
+.highlight-terracotta {
+  color: var(--accent-terracotta);
+}
+
+/* ==========================================================================
+   Responsive Guardrails (1366x768 and narrower)
+   ========================================================================== */
+
+@media (max-height: 800px) {
+  #presentation-stage {
+    padding: 32px 48px 44px;
+  }
+
+  .photo-frame {
+    height: min(60vh, 460px);
+  }
+
+  .diagram-surface {
+    min-height: 200px;
+    padding: 14px 20px;
+  }
+
+  .diagram-surface svg,
+  .diagram-surface canvas {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 960px) {
+  .editorial-grid,
+  .editorial-grid.photo-right {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .editorial-grid.photo-right .photo-column,
+  .editorial-grid.photo-right .stage-column {
+    order: initial;
+  }
+
+  .photo-frame {
+    height: 24vh;
+  }
+
+  .quine-grid {
+    grid-template-columns: 1fr;
+  }
+}
